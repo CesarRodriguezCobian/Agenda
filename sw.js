@@ -1,8 +1,9 @@
-const CACHE = 'agenda-v1';
+const CACHE = 'agenda-v3';
 const ASSETS = ['./', './index.html', './styles.css', './app.js', './bg.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)));
+  // 'reload' evita guardar copias viejas que el navegador tenga en su caché HTTP
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS.map((u) => new Request(u, { cache: 'reload' })))));
   self.skipWaiting();
 });
 
@@ -15,9 +16,9 @@ self.addEventListener('activate', (e) => {
 
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
-  // Red primero (así se ven las actualizaciones); caché como respaldo sin internet
+  // Red primero revalidando (así nunca se mezclan versiones); caché como respaldo sin internet
   e.respondWith(
-    fetch(e.request)
+    fetch(e.request, { cache: 'no-cache' })
       .then((res) => {
         const copy = res.clone();
         caches.open(CACHE).then((c) => c.put(e.request, copy));

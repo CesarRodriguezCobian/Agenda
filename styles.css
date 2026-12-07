@@ -32,9 +32,10 @@ body {
   padding-bottom: calc(110px + env(safe-area-inset-bottom));
   -webkit-font-smoothing: antialiased;
 }
-/* Resplandores que se desplazan lentamente detrás de todo */
-body::before {
-  content: ""; position: fixed; inset: -25%; z-index: -1; pointer-events: none;
+/* Resplandores que se desplazan lentamente detrás de todo (contenidos para no ampliar la página) */
+#aura { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+#aura::before {
+  content: ""; position: absolute; left: -25%; top: -25%; width: 150%; height: 150%;
   background:
     radial-gradient(circle at 20% 15%, rgba(255, 45, 149, .22), transparent 38%),
     radial-gradient(circle at 85% 30%, rgba(25, 211, 218, .14), transparent 36%),
@@ -48,7 +49,7 @@ body::before {
 }
 #bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) {
-  body::before { animation: none; }
+  #aura::before { animation: none; }
   main > section > * { animation: none; }
 }
 button { font-family: inherit; }
@@ -241,7 +242,7 @@ nav button.active {
 
 /* ---------- Formularios (hoja inferior) ---------- */
 dialog {
-  width: 100%; max-width: 520px; max-height: 92vh; overflow-y: auto;
+  width: 100%; max-width: 520px; max-height: 92vh; max-height: 92dvh; overflow-y: auto; overscroll-behavior: contain;
   margin: auto auto 0; padding: 22px 20px calc(20px + env(safe-area-inset-bottom));
   border: 1px solid rgba(217, 178, 95, .3); border-bottom: 0; border-radius: 26px 26px 0 0;
   background: linear-gradient(180deg, #1d1840, #120f26); color: var(--text);
@@ -280,6 +281,7 @@ label.chip { flex: 1; margin: 0; }
 .chip input:checked + span { background: var(--grad); border-color: transparent; color: #fff; box-shadow: var(--glow-pink); }
 
 .buttons { display: flex; gap: 10px; align-items: center; margin-top: 8px; }
+#form .buttons { position: sticky; bottom: calc(-20px - env(safe-area-inset-bottom)); margin: 0 -20px; padding: 14px 20px calc(20px + env(safe-area-inset-bottom)); background: linear-gradient(180deg, rgba(18, 15, 38, 0), #120f26 30%); }
 .spacer { flex: 1; }
 .buttons button {
   padding: 13px 20px; border-radius: 12px; border: 1px solid var(--line); background: var(--card-2); color: var(--text);

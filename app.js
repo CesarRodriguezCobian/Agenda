@@ -336,6 +336,12 @@ function field(text, input) {
   return el('label', { class: 'field' }, el('span', {}, text), input);
 }
 
+// En pantallas táctiles no enfoca el primer campo: evita que el teclado se abra solo y tape el formulario
+function showDialog() {
+  $('#dialog').showModal();
+  if (matchMedia('(pointer: coarse)').matches) document.activeElement?.blur();
+}
+
 function openItemForm(item, defaults = {}) {
   editing = { type: 'item', item };
   const v = { ...ITEM_DEFAULTS(), ...defaults, ...(item || {}) };
@@ -376,7 +382,7 @@ function openItemForm(item, defaults = {}) {
   $('#fields').replaceChildren(
     field('Título', title), field('Grupo', group), field('Tipo', kind), field('Repetición', repeat),
     dateF, everyF, daysF, field('Hora (opcional)', time), remindF, field('Notas', notes));
-  $('#dialog').showModal();
+  showDialog();
 }
 
 function openNoteForm(note = null) {
@@ -386,7 +392,7 @@ function openNoteForm(note = null) {
   $('#fields').replaceChildren(
     field('Título', el('input', { name: 'title', type: 'text', required: true, value: note?.title ?? '', autocomplete: 'off' })),
     field('Contenido', el('textarea', { name: 'body', value: note?.body ?? '' })));
-  $('#dialog').showModal();
+  showDialog();
 }
 
 function openGroupForm(group = null) {
@@ -396,7 +402,7 @@ function openGroupForm(group = null) {
   $('#fields').replaceChildren(
     field('Nombre (puedes usar un emoji)', el('input', { name: 'title', type: 'text', required: true, value: group?.name ?? '', autocomplete: 'off' })),
     field('Color', el('input', { name: 'color', type: 'color', value: group?.color ?? '#8b5cf6' })));
-  $('#dialog').showModal();
+  showDialog();
 }
 
 function openGroups() {
@@ -566,7 +572,15 @@ document.addEventListener('visibilitychange', () => {
 });
 
 /* ---------- Inicio ---------- */
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+if ('serviceWorker' in navigator) {
+  // Si ya había una versión instalada, recarga una vez cuando llegue la nueva para no quedar con archivos mezclados
+  const hadController = !!navigator.serviceWorker.controller;
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (hadController && !reloaded) { reloaded = true; location.reload(); }
+  });
+  navigator.serviceWorker.register('sw.js').then((reg) => reg.update());
+}
 updateNotifBtn();
 render();
 checkReminders();
