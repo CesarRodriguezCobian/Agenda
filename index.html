@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>Mi Agenda</title>
+</head>
+<body>
+  <header>
+    <h1 id="title">Hoy</h1>
+    <div class="actions">
+      <button id="btn-groups" class="icon" title="Grupos">🏷️</button>
+      <button id="btn-notif" class="icon" title="Activar notificaciones" hidden>🔔</button>
+      <button id="btn-export" class="icon" title="Exportar respaldo">⬇️</button>
+      <label class="icon" title="Importar respaldo">⬆️<input id="file-import" type="file" accept="application/json" hidden></label>
+    </div>
+  </header>
+
+  <main>
+    <div id="filters"></div>
+    <section id="view-today"></section>
+    <section id="view-calendar" hidden></section>
+    <section id="view-pending" hidden></section>
+    <section id="view-notes" hidden></section>
+  </main>
+
+  <button id="fab" aria-label="Agregar">+</button>
+
+  <nav>
+    <button data-view="today" class="active">🏠<span>Hoy</span></button>
+    <button data-view="calendar">📅<span>Calendario</span></button>
+    <button data-view="pending">📋<span>Pendientes</span></button>
+    <button data-view="notes">📝<span>Notas</span></button>
+  </nav>
+
+  <dialog id="dialog">
+    <form id="form">
+      <h2 id="dialog-title"></h2>
+      <div id="fields"></div>
+      <div class="buttons">
+        <button type="button" id="btn-delete" class="danger">Eliminar</button>
+        <span class="spacer"></span>
+        <button type="button" id="btn-cancel">Cancelar</button>
+        <button type="submit" class="primary">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="groups-dialog">
+    <h2>Grupos</h2>
+    <div id="groups-list"></div>
+    <div class="buttons">
+      <button type="button" id="btn-group-new" class="primary">+ Nuevo grupo</button>
+      <span class="spacer"></span>
+      <button type="button" id="btn-groups-close">Cerrar</button>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
