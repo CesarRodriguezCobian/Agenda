@@ -2,9 +2,9 @@
 
 const KEY = 'agenda-data';
 const DEFAULT_GROUPS = () => [
-  { id: 'g-casa', name: '🏠 Casa', color: '#16a34a' },
-  { id: 'g-escuela', name: '🎓 Escuela', color: '#d97706' },
-  { id: 'g-trabajo', name: '💼 Trabajo', color: '#2563eb' },
+  { id: 'g-casa', name: '🏠 Casa', color: '#19d3da' },
+  { id: 'g-escuela', name: '🎓 Escuela', color: '#d9b25f' },
+  { id: 'g-trabajo', name: '💼 Trabajo', color: '#ff2d95' },
 ];
 const EMPTY = () => ({ items: [], notes: [], groups: DEFAULT_GROUPS(), notified: {} });
 
@@ -155,7 +155,7 @@ function card(it, key, opts = {}) {
     });
   }
   const group = groupById(it.group);
-  const tag = group ? el('span', { class: 'tag', style: `background:${group.color}` }, group.name) : null;
+  const tag = group ? el('span', { class: 'tag', style: `--c:${group.color}` }, group.name) : null;
   const node = el('div', { class: `card ${it.kind}${done ? ' done' : ''}${late ? ' late' : ''}`, onclick: () => openItemForm(it) },
     check,
     el('div', { class: 'body' },
@@ -301,8 +301,8 @@ function renderFilters() {
   const bar = $('#filters');
   bar.hidden = view === 'notes' || !state.groups.length;
   const chip = (id, label, color) => el('button', {
-    class: 'fchip' + (filter === id ? ' active' : ''),
-    style: filter === id && color ? `background:${color};border-color:${color}` : '',
+    class: 'fchip' + (filter === id ? ' active' : '') + (color ? ' grp' : ''),
+    style: color ? `--c:${color}` : '',
     onclick: () => { filter = id; render(); },
   }, label);
   bar.replaceChildren(chip('', 'Todos'), ...state.groups.map((g) => chip(g.id, g.name, g.color)));
@@ -406,7 +406,7 @@ function openGroups() {
   for (const g of state.groups) {
     const n = state.items.filter((i) => i.group === g.id).length;
     list.append(el('div', { class: 'group-row', onclick: () => { $('#groups-dialog').close(); openGroupForm(g); } },
-      el('span', { class: 'swatch', style: `background:${g.color}` }),
+      el('span', { class: 'swatch', style: `background:${g.color};color:${g.color}` }),
       el('span', { class: 'gname' }, g.name),
       el('span', { class: 'meta' }, `${n} actividad${n === 1 ? '' : 'es'}`)));
   }
